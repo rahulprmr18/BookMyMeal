@@ -12,7 +12,7 @@ const CancelBookingPage = ({ employeeDetails, activeTab, onCancel, onCancelSucce
     setCancelButtonText('Cancelling Booking...');
 
     try {
-      await axios.post('http://localhost:8000/api/booking/cancelbooking', {
+      await axios.post('/api/booking/cancelbooking', {
         id: employeeDetails._id,
         category: activeTab === 'Rishabh Employees' ? 'Employees' : 'Others'
       });

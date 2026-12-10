@@ -37,7 +37,7 @@ const DisabledDatesList = () => {
   useEffect(() => {
     const fetchDisabledDates = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/disabledbooking/getdisableddates');
+        const response = await axios.get('/api/disabledbooking/getdisableddates');
         setDates(response.data.data.disabledBookings);
       } catch (err) {
         setError(err);

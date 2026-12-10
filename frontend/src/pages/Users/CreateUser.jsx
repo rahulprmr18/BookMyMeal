@@ -25,7 +25,7 @@ function CreateUser() {
 
   const fetchData = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/api/user/getallusers');
+      const response = await axios.get('/api/user/getallusers');
       const users = response.data;
       setEmployeeData(users.filter(user => user.category === 'employee').sort((a, b) => a.id.localeCompare(b.id)));
       setOthersData(users.filter(user => user.category === 'others').sort((a, b) => a.id.localeCompare(b.id)));
@@ -73,15 +73,15 @@ function CreateUser() {
     try {
       let saveResponse;
       if (editUserData) {
-        saveResponse = await axios.put(`http://localhost:8000/api/user/update/${editUserData._id}`, formData);
+        saveResponse = await axios.put(`/api/user/update/${editUserData._id}`, formData);
       } else {
         // Check if user with the same email or id already exists for new user creation
-        const response = await axios.get(`http://localhost:8000/api/user/checkexists?id=${formData.id}&email=${formData.email}`);
+        const response = await axios.get(`/api/user/checkexists?id=${formData.id}&email=${formData.email}`);
         if (response.data.exists) {
           toast.error('User with the same email or ID already exists');
           return;
         }
-        saveResponse = await axios.post('http://localhost:8000/api/user/create', formData);
+        saveResponse = await axios.post('/api/user/create', formData);
       }
       console.log('User saved successfully!');
       fetchData(); // Refresh data after creating or updating a user
@@ -109,7 +109,7 @@ function CreateUser() {
 
   const handleSoftDelete = async () => {
     try {
-      const response = await axios.delete(`http://localhost:8000/api/user/delete/${userIdToDelete}`);
+      const response = await axios.delete(`/api/user/delete/${userIdToDelete}`);
       if (response.data.status === "success") {
         console.log('User deleted successfully!');
         toast.success('User deleted successfully!');

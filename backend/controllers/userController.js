@@ -128,7 +128,7 @@ class UserController {
         if (user) {
           const secret = user._id + process.env.JWT_SECRET_KEY;
           const token = jwt.sign({ userID: user._id }, secret, { expiresIn: '30m' });
-          const link = `http://127.0.0.1:3000/api/user/reset-password/${user._id}/${token}`;
+          const link = `${process.env.FRONTEND_URL || "http://localhost:3000"}/api/user/reset-password/${user._id}/${token}`;
           console.log(link);
           // Send Email
           let info = await transporter.sendMail({

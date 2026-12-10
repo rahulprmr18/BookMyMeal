@@ -161,7 +161,7 @@ const AddBookingModal = ({ isOpen, toggleModal, fetchBookings, handlePagination 
 
   const fetchDisabledDates = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/api/disabledbooking/getdisableddates');
+      const response = await axios.get('/api/disabledbooking/getdisableddates');
       setDisabledDates(response.data.data.disabledBookings.map(booking => booking.date));
     } catch (error) {
       toast.error('Error fetching disabled dates.');
@@ -171,7 +171,7 @@ const AddBookingModal = ({ isOpen, toggleModal, fetchBookings, handlePagination 
 
   const fetchEmployeeData = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/api/user/getallusers');
+      const response = await axios.get('/api/user/getallusers');
       const employees = response.data.filter(user => user.category === 'employee');
       setEmployeesState(prevState => ({
         ...prevState,
@@ -308,7 +308,7 @@ const AddBookingModal = ({ isOpen, toggleModal, fetchBookings, handlePagination 
           };
         }
 
-        await axios.post('http://localhost:8000/api/booking/bookmeal', bookingData);
+        await axios.post('/api/booking/bookmeal', bookingData);
         setLoading(false);
         setButtonLoading(false);
 

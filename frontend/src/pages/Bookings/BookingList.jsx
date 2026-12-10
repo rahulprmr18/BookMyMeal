@@ -60,7 +60,7 @@ const BookingList = () => {
 
   const fetchBookings = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/api/booking/getbookings');
+      const response = await axios.get('/api/booking/getbookings');
       const bookingsData = response.data.data;
       setBookings(bookingsData);
       setFilteredBookings(bookingsData);
@@ -194,7 +194,7 @@ const BookingList = () => {
 
   const handleCancelBooking = async (employeeId) => {
     try {
-      const response = await axios.post('http://localhost:8000/api/booking/cancelbooking', {
+      const response = await axios.post('/api/booking/cancelbooking', {
         id:        employeeId,
         category: activeTab === 'Rishabh Employees' ? 'Employees' : 'Others',
         email: selectedEmployee.email,

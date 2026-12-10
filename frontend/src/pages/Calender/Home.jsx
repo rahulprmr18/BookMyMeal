@@ -22,7 +22,7 @@ const CalendarPage = () => {
 
     const fetchBookingData = async () => {
         try {
-            const response = await axios.get('http://localhost:8000/api/booking/getbookings');
+            const response = await axios.get('/api/booking/getbookings');
             const bookings = response.data.data;
             updateEvents(bookings);
             updateCounts(selectedDate, bookings);

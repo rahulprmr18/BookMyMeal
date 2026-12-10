@@ -27,6 +27,11 @@ app.use("/api/user", userRoutes);
 app.use('/api/booking', bookingRoutes);
 app.use('/api/disabledbooking', disabledBookingRoutes); 
 
-app.listen(port, () => {
-  console.log(`Server listening at http://localhost:${port}`);
-});
+// On Vercel the app runs as a serverless function (see api/index.js); locally it listens on a port.
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`Server listening at http://localhost:${port}`);
+  });
+}
+
+export default app;

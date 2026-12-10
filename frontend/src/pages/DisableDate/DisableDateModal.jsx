@@ -16,7 +16,7 @@ const DisableDateModal = ({ onClose, onAdd }) => {
   useEffect(() => {
     const fetchDisabledDates = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/disabledbooking/getdisableddates');
+        const response = await axios.get('/api/disabledbooking/getdisableddates');
         setDisabledDates(response.data.data.disabledBookings.map(booking => booking.date));
       } catch (error) {
         console.error('Error fetching disabled dates:', error);
@@ -59,7 +59,7 @@ const DisableDateModal = ({ onClose, onAdd }) => {
       setLoading(true);
       try {
         const formattedDate = date.toLocaleDateString('en-GB');
-        await axios.post('http://localhost:8000/api/disabledbooking/disabledate', { date: formattedDate, reason });
+        await axios.post('/api/disabledbooking/disabledate', { date: formattedDate, reason });
         onAdd({ date: formattedDate, reason });
         //toast.success('Date added successfully');
         setLoading(false);
